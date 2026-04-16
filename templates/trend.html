@@ -1,0 +1,135 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Trend</title>
+</head>
+
+<body>
+
+<h2>Check Attendance Trend</h2>
+
+<form method="POST">
+
+<label>Enter Student ID</label>
+<br><br>
+
+<input type="text" name="student_id" required>
+
+<br><br>
+
+<button type="submit">Show Trend</button>
+
+</form>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Trend</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+color:white;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.92);
+padding:50px 40px;
+border-radius:20px;
+width:380px;
+text-align:center;
+
+box-shadow:0 25px 60px rgba(0,0,0,0.45);
+}
+
+/* TITLE */
+h2{
+color:#1e3a8a;
+margin-bottom:25px;
+}
+
+/* LABEL */
+label{
+display:block;
+margin-bottom:10px;
+font-weight:600;
+color:#333;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+transition:0.3s;
+}
+
+input:focus{
+outline:none;
+border-color:#2563eb;
+box-shadow:0 0 6px rgba(37,99,235,0.4);
+}
+
+/* BUTTON */
+button{
+margin-top:20px;
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(37,99,235,0.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📊 Check Attendance Trend</h2>
+
+<form method="POST">
+
+<label>Enter Student ID</label>
+
+<input type="text" name="student_id" required>
+
+<button type="submit">Show Trend</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

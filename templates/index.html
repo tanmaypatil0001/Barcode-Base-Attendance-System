@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* DARK GRADIENT BACKGROUND */
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+    min-height:100vh;
+    color:#e6edf3;
+
+    display:flex;
+    justify-content:center;   /* horizontal center */
+    align-items:center;       /* vertical center */
+}
+/* Glass Card */
+.container{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(15px);
+    padding:60px 45px;
+    border-radius:28px;
+    width:430px;
+    text-align:center;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+    animation:fadeIn 0.8s ease;
+    transition:0.3s;
+}
+
+.container:hover{
+    transform:translateY(-4px);
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Title */
+h1{
+    color:#1e3c72;
+    font-size:28px;
+    margin-bottom:12px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+/* Subtitle */
+.subtitle{
+    color:#555;
+    font-size:14px;
+    margin-bottom:42px;
+    line-height:1.6;
+}
+
+/* Buttons */
+.btn{
+    width:100%;
+    padding:15px;
+    margin:14px 0;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    display:inline-block;
+    color:white;
+    transition:all 0.35s ease;
+    letter-spacing:0.6px;
+}
+
+/* Student Button */
+.student-btn{
+    background:linear-gradient(45deg,#2196F3,#0d47a1);
+    box-shadow:0 8px 18px rgba(33,150,243,0.35);
+}
+
+.student-btn:hover{
+    transform:translateY(-5px) scale(1.02);
+    box-shadow:0 15px 30px rgba(33,150,243,0.55);
+}
+
+/* Admin Button */
+.admin-btn{
+    background:linear-gradient(45deg,#43a047,#1b5e20);
+    box-shadow:0 8px 18px rgba(76,175,80,0.35);
+}
+
+.admin-btn:hover{
+    transform:translateY(-5px) scale(1.02);
+    box-shadow:0 15px 30px rgba(76,175,80,0.55);
+}
+
+/* Divider */
+.divider{
+    margin:30px 0;
+    height:1px;
+    background:linear-gradient(to right,transparent,#ccc,transparent);
+}
+
+/* Footer */
+.footer{
+    margin-top:20px;
+    font-size:12px;
+    color:#777;
+    text-align:right;
+}
+
+/* Creator */
+.creator{
+    font-size:12px;
+    color:#999;
+    text-align:right;
+}
+
+/* Mobile Responsive */
+@media(max-width:480px){
+
+.container{
+    width:90%;
+    padding:40px 25px;
+}
+
+h1{
+    font-size:24px;
+}
+
+}
+/* CARD FOR EXTRA FEATURES */
+.card{
+margin-top:20px;
+padding:25px 20px;
+background:rgba(255,255,255,0.75);
+border-radius:16px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* CARD TITLES */
+.card h2,
+.card h3{
+color:#1e3c72;
+margin-bottom:12px;
+}
+
+/* BUTTON STYLE INSIDE CARD */
+.card button{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:14px;
+font-size:15px;
+font-weight:600;
+color:white;
+cursor:pointer;
+background:linear-gradient(45deg,#ff9800,#ef6c00);
+box-shadow:0 8px 18px rgba(255,152,0,0.35);
+transition:all 0.35s ease;
+}
+
+/* BUTTON HOVER */
+.card button:hover{
+transform:translateY(-4px) scale(1.02);
+box-shadow:0 15px 28px rgba(255,152,0,0.5);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 College Attendance System</h1>
+    <div class="subtitle">
+        Smart & Secure Attendance Management<br>
+        Using Barcode Scanner and Admin Dashboard
+    </div>
+
+    <a href="/scan_page" class="btn student-btn">
+        📌 Student Attendance
+    </a>
+
+    <a href="/login" class="btn admin-btn">
+        🔐 Admin Login
+    </a>
+
+    <div class="card">
+    <h2>Check Attendance Prediction</h2>
+    <a href="/predict_attendance">
+        <button>Check Prediction</button>
+    </a>
+
+    <div>
+<h3>Attendance Trend</h3>
+<a href="/attendance_trend">
+<button>View Attendance Trend</button>
+</a>
+</div>
+</div>
+
+    <div class="divider"></div>
+
+    <div class="footer">
+        © 2026 College Attendance System
+    </div>
+
+    <!-- <div class="creator">
+        Developed by Tanmay Patil
+    </div> -->
+
+</div>
+
+</body>
+</html>

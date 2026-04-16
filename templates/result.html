@@ -1,0 +1,73 @@
+<table>
+<tr>
+<th>ID</th><th>Name</th><th>%</th>
+</tr>
+<style>
+    /* 75% ATTENDANCE TABLE */
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-top:15px;
+    background:#7fa4cc;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(131, 116, 116, 0.35);
+}
+
+th{
+    background:#99c0ea;
+    color:#0c1117;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #6b799b;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#a7b2c6;
+}
+
+/* PERCENTAGE COLOR */
+td:last-child{
+    font-weight:600;
+}
+
+/* WARNING EMAIL BUTTON */
+form button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(135deg,#ff4d4f,#b91c1c);
+    color:rgb(229, 221, 221);
+    font-weight:600;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+
+form button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 14px rgba(0,0,0,0.35);
+}
+</style>
+{% for s in results %}
+<tr>
+<td>{{ s.student_id }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.percentage }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<form method="POST" action="/send_warning">
+    <input type="hidden" name="from_date" value="{{ from_date }}">
+    <input type="hidden" name="to_date" value="{{ to_date }}">
+    <button type="submit">Send Warning Emails</button>
+</form>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+   <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* BODY */
+body{
+display:flex;
+background:linear-gradient(135deg,#e1e4eb,#2c4368,#fefeff);
+color:#e6edf3;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:240px;
+height:100vh;
+background:rgba(127, 173, 239, 0.95);
+padding:30px 20px;
+position:fixed;
+left:0;
+top:0;
+display:flex;
+flex-direction:column;
+border-right:1px solid #233b74;
+}
+
+.logo{
+margin-bottom:40px;
+font-size:22px;
+letter-spacing:1px;
+}
+
+/* SIDEBAR LINKS */
+.sidebar a{
+text-decoration:none;
+color:#03070b;
+padding:12px 14px;
+border-radius:8px;
+margin-bottom:10px;
+display:block;
+transition:all 0.25s ease;
+font-size:15px;
+}
+
+.sidebar a:hover{
+background:#1d345b;
+transform:translateX(4px);
+color:#60a5fa;
+}
+
+.logout{
+margin-top:auto;
+}
+
+/* MAIN AREA */
+.main{
+margin-left:260px;
+width:100%;
+padding:40px 60px;
+}
+
+/* TOP BAR */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+h2{
+font-size:28px;
+color:#e6edf3;
+}
+
+/* DOWNLOAD BUTTONS */
+.top-buttons a{
+text-decoration:none;
+padding:10px 18px;
+border-radius:8px;
+font-weight:600;
+margin-left:10px;
+transition:0.25s;
+box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+
+.excel-btn{
+background:linear-gradient(135deg,#1db954,#14a84a);
+color:white;
+}
+
+.pdf-btn{
+background:linear-gradient(135deg,#ff4d4f,#d9363e);
+color:white;
+}
+
+.top-buttons a:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* FORMS */
+form{
+background:rgba(40, 113, 191, 0.9);
+padding:18px 20px;
+border-radius:12px;
+margin-bottom:20px;
+width:fit-content;
+border:1px solid #1f2a44;
+box-shadow:0 4px 12px rgba(91, 70, 70, 0.25);
+}
+
+input[type="date"]{
+padding:8px 12px;
+border-radius:6px;
+border:none;
+margin-right:10px;
+background:#24406e;
+color:white;
+outline:none;
+}
+
+input[type="date"]:focus{
+box-shadow:0 0 0 2px #315ab1;
+}
+
+/* BUTTON */
+button{
+padding:8px 18px;
+border:none;
+border-radius:6px;
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+transform:translateY(-1px);
+box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* SECTION TITLES */
+h3{
+margin-top:25px;
+color:#cbd5e1;
+font-weight:600;
+}
+
+/* TEXT */
+p{
+font-size:16px;
+margin:6px 0;
+}
+
+strong{
+color:#60a5fa;
+}
+
+/* TABLE */
+table{
+border-collapse:collapse;
+width:100%;
+margin-top:15px;
+background:#1b3b5c;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
+
+th{
+background:#274178;
+color:#9fb3c8;
+font-size:13px;
+text-transform:uppercase;
+letter-spacing:1px;
+padding:14px;
+text-align:left;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #1f2a44;
+font-size:14px;
+}
+
+tr:hover{
+background:#224177;
+}
+
+/* DIVIDER */
+hr{
+border:none;
+height:1px;
+background:#2f59bc;
+margin:30px 0;
+}
+
+/* DELETE BUTTON */
+td a{
+background:linear-gradient(135deg,#ef4444,#a71c1c) !important;
+padding:6px 12px !important;
+border-radius:6px !important;
+color:white !important;
+text-decoration:none !important;
+font-size:13px;
+transition:0.2s;
+}
+
+td a:hover{
+transform:scale(1.05);
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2 class="logo">📊 Report</h2>
+
+<a href="#">🏠 Dashboard</a>
+<a href="/add_student">➕ Add Student</a>
+
+<div class="logout">
+<a href="/logout">🚪 Logout</a>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="top-bar">
+<h2>Attendance Dashboard</h2>
+
+<div class="top-buttons">
+<a href="/download_excel/{{ selected_date }}" class="excel-btn">📥 Download Excel</a>
+<a href="/download_pdf/{{ selected_date }}" class="pdf-btn">📄 Download PDF</a>
+</div>
+</div>
+
+<!-- EXISTING DATE -->
+<form method="POST">
+<label>Select Date:</label>
+<input type="date" name="date" value="{{ selected_date }}">
+<button type="submit">Check</button>
+</form>
+
+<!-- 🔥 75% FEATURE FORM -->
+<form method="POST" action="/check_attendance">
+    <label>From:</label>
+    <input type="date" name="from_date" required>
+
+    <label>To:</label>
+    <input type="date" name="to_date" required>
+
+    <button type="submit">Check 75%</button>
+</form>
+
+<!-- 🔥 RESULT TABLE -->
+{% if results %}
+<hr>
+
+<h3>📊 Attendance Percentage (75% Check)</h3>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>%</th>
+</tr>
+
+{% for s in results %}
+<tr>
+<td>{{ s.student_id }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.percentage }}%</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- 🔥 SEND EMAIL BUTTON -->
+<form method="POST" action="/send_warning">
+    <input type="hidden" name="from_date" value="{{ from_date }}">
+    <input type="hidden" name="to_date" value="{{ to_date }}">
+    <button>⚠ Send Warning Emails</button>
+</form>
+
+{% endif %}
+
+<hr>
+
+<h3>📅 Date: {{ selected_date }}</h3>
+
+<p><strong>Total Students:</strong> {{ total_students }}</p>
+<p><strong>Present:</strong> {{ present_count }}</p>
+<p><strong>Absent:</strong> {{ absent_count }}</p>
+
+<hr>
+
+<h3>📋 Present Student List</h3>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Time</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r.student_id }}</td>
+<td>{{ r.name }}</td>
+<td>{{ r.course }}</td>
+<td>{{ r.time }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>👨‍🎓 All Students</h3>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Action</th>
+</tr>
+
+{% for s in students %}
+<tr>
+<td>{{ s.student_id }}</td>
+<td>{{ s.name }}</td>
+<td>{{ s.course }}</td>
+<td>
+<a href="/delete_student/{{ s.student_id }}"
+onclick="return confirm('Delete this student?')"
+style="background: linear-gradient(45deg,#e53935,#b71c1c); padding:6px 12px; border-radius:6px; color:white; text-decoration:none;">
+❌ Delete
+</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

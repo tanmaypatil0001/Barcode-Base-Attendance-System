@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OTP Verification</title>
+</head>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* Background */
+body{
+background: linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Title */
+h2{
+text-align:center;
+margin-bottom:20px;
+font-size:28px;
+}
+
+/* Form Box */
+form{
+background:rgba(255,255,255,0.95);
+padding:40px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+text-align:center;
+width:320px;
+}
+
+/* OTP Input */
+input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+margin-bottom:15px;
+text-align:center;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#2196F3,#0d47a1);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+</style>
+
+<body>
+
+
+<form method="POST">
+
+<input type="text" name="otp" placeholder="Enter OTP" required>
+
+<br><br>
+
+<button type="submit">Verify</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+color:white;
+}
+
+/* FORM CARD */
+form{
+background:rgba(255,255,255,0.95);
+padding:40px 45px;
+border-radius:20px;
+width:380px;
+box-shadow:0 25px 60px rgba(0,0,0,0.45);
+}
+
+/* TITLE */
+h2{
+position:absolute;
+top:120px;
+text-align:center;
+color:#60a5fa;
+font-size:28px;
+}
+
+/* LABEL */
+label{
+font-weight:600;
+color:#333;
+font-size:14px;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+transition:0.25s;
+}
+
+input:focus{
+outline:none;
+border-color:#2563eb;
+box-shadow:0 0 6px rgba(37,99,235,0.4);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(37,99,235,0.4);
+}
+
+</style>
+<h2>Check Attendance Prediction</h2>
+
+<form method="POST">
+
+<label>Student ID</label><br>
+<input type="text" name="student_id" required>
+
+<br><br>
+
+<label>From Date</label><br>
+<input type="date" name="from_date" required>
+
+<br><br>
+
+<label>To Date</label><br>
+<input type="date" name="to_date" required>
+
+<br><br>
+
+<button type="submit">Check Prediction</button>
+
+</form>

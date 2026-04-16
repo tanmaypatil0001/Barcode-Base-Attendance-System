@@ -1,0 +1,110 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Trend</title>
+</head>
+
+<body>
+
+<h2>Attendance Trend</h2>
+
+<p><b>Student ID:</b> {{student_id}}</p>
+<p><b>Name:</b> {{name}}</p>
+
+<img src="/{{graph}}" width="600">
+<br><br>
+
+<a href="/">Back</a>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Trend</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+color:#e6edf3;
+text-align:center;
+}
+
+/* TITLE */
+h2{
+font-size:30px;
+margin-bottom:20px;
+color:#60a5fa;
+}
+
+/* STUDENT INFO */
+p{
+font-size:18px;
+margin:6px 0;
+}
+
+b{
+color:#93c5fd;
+}
+
+/* GRAPH IMAGE */
+img{
+margin-top:20px;
+border-radius:12px;
+box-shadow:0 15px 35px rgba(0,0,0,0.45);
+background:white;
+padding:10px;
+max-width:90%;
+}
+
+/* BACK BUTTON */
+a{
+margin-top:25px;
+text-decoration:none;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:white;
+padding:10px 20px;
+border-radius:8px;
+font-weight:600;
+transition:0.3s;
+}
+
+a:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(37,99,235,0.4);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Attendance Trend</h2>
+
+<p><b>Student ID:</b> {{student_id}}</p>
+<p><b>Name:</b> {{name}}</p>
+
+<img src="/{{graph}}" width="600">
+<br><br>
+
+<a href="/">Back</a>
+
+</body>
+</html>

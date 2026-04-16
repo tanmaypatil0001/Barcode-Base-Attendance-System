@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+
+   <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+/* DARK GRADIENT BACKGROUND */
+body{
+    background: linear-gradient(135deg,#e1e4eb,#73829a,#fefeff);
+    min-height:100vh;
+    color:#e6edf3;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* FORM CARD */
+.form-box{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(18px);
+    padding:55px 45px;
+    width:420px;
+    border-radius:26px;
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+
+    text-align:center;
+    animation:fadeIn 0.8s ease;
+    transition:0.35s;
+}
+
+.form-box:hover{
+    transform:translateY(-6px);
+}
+
+/* ENTRY ANIMATION */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* TITLE */
+h2{
+    color:#1e3c72;
+    font-size:26px;
+    margin-bottom:30px;
+    font-weight:700;
+}
+
+/* FORM GROUP */
+.form-group{
+    margin:18px 0;
+    text-align:left;
+}
+
+/* LABEL */
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    font-size:14px;
+    color:#444;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    font-size:14px;
+    transition:0.25s;
+    background:#f9fafb;
+}
+
+/* INPUT FOCUS */
+input:focus{
+    border-color:#2563eb;
+    outline:none;
+    background:white;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* SUBMIT BUTTON */
+button{
+    width:100%;
+    padding:15px;
+    margin-top:22px;
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(37,99,235,0.45);
+}
+
+/* BACK BUTTON */
+.back-link{
+    display:inline-block;
+    margin-top:24px;
+    text-decoration:none;
+
+    background:linear-gradient(135deg,#16a34a,#15803d);
+    color:white;
+
+    padding:11px 18px;
+    border-radius:10px;
+    font-size:14px;
+
+    transition:0.3s;
+}
+
+.back-link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(22,163,74,0.4);
+}
+
+/* MOBILE */
+@media(max-width:480px){
+
+.form-box{
+    width:92%;
+    padding:35px 25px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+    <div class="form-box">
+        <h2>➕ Add Student</h2>
+
+        <form method="POST" action="/add_student">
+            <div class="form-group">
+                <label for="student_id">Student ID:</label>
+                <input type="text" id="student_id" name="student_id" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course:</label>
+                <input type="text" id="course" name="course" required>
+            </div>
+
+            <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            </div>
+            <!-- <div>
+            <label for="Email">Email:</label>
+            <input type="email" name="email" placeholder="" required>
+            </div> -->
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+        <a href="/dashboard" class="back-link">⬅ Back to Dashboard</a>
+    </div>
+    
+</body>
+</html>
